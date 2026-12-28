@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+fonte/videos/
+fonte/tmp/
+fonte/marca/*.mp4
+.env
+.env.*
+*.log

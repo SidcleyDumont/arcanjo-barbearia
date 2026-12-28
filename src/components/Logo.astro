@@ -1,0 +1,6 @@
+---
+// Logo oficial, extraída do vídeo do cliente (fonte/marca). Não redesenhar.
+interface Props { classe?: string; larguras?: string; alt?: string }
+const { classe = '', larguras = '320px', alt = 'Arcanjo Barbearia' } = Astro.props;
+---
+<img class:list={['logo', classe]} src="/marca/logo-p.webp" srcset="/marca/logo-p.webp 640w, /marca/logo.webp 1000w" sizes={larguras} width="1000" height="832" alt={alt} loading="lazy" />

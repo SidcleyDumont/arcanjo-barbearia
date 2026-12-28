@@ -1,0 +1,16 @@
+---
+import { contato, whats } from '../data/negocio';
+import IconeWhats from './IconeWhats.astro';
+---
+<section class="secao contato" id="contato">
+  <img class="contato-fundo" src="/midia/fotos/secador.webp" srcset="/midia/fotos/secador-p.webp 720w, /midia/fotos/secador.webp 1400w" sizes="100vw" alt="" width="1400" height="788" loading="lazy" />
+  <div class="contem" data-surgir>
+    <h2>Marque seu horário</h2>
+    <a class="botao botao-grande" data-agendar href={whats()} target="_blank" rel="noopener"><IconeWhats />Agendar pelo WhatsApp</a>
+    <ul class="canais">
+      <li><span>WhatsApp</span><a href={whats()} target="_blank" rel="noopener">{contato.whatsappTexto}</a></li>
+      <li><span>E-mail</span><a href={`mailto:${contato.email}`}>{contato.email}</a></li>
+      <li><span>Instagram</span><a href={contato.instagram} target="_blank" rel="noopener">{contato.instagramTexto}</a></li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import { whats } from '../data/negocio';
+import IconeWhats from './IconeWhats.astro';
+---
+<div class="pedido" role="region" aria-label="Seu pedido" data-pedido hidden>
+  <p class="so-leitor" role="status" data-pedido-status></p>
+  <p class="pedido-aviso" data-pedido-aviso hidden></p>
+  <p class="pedido-dica" data-pedido-dica hidden><span></span> <button type="button" data-trocar>Trocar pelo combo</button></p>
+  <ul class="pedido-itens" aria-label="Itens escolhidos" data-pedido-itens></ul>
+  <p class="pedido-total">Total <strong data-pedido-valor></strong></p>
+  <button type="button" class="pedido-limpar" data-limpar>Limpar</button>
+  <a class="botao" data-pedido-link href={whats()} target="_blank" rel="noopener"><IconeWhats />Agendar pelo WhatsApp</a>
+</div>
+<aside aria-label="Atalho para o WhatsApp"><a class="flutuante" href={whats()} target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><IconeWhats /></a></aside>

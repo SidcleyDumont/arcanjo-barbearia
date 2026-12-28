@@ -1,0 +1,29 @@
+---
+import { whats, reais, servicos, combos, separado, mensagemPedido } from '../data/negocio';
+const p = (id: string) => reais(servicos.find((s) => s.id === id)!.preco);
+const duo = combos[0];
+const msg = mensagemPedido([{ ...duo, combo: true }]);
+---
+<section class="filme" id="filme" aria-label="Corte e barba, passo a passo">
+  <div class="filme-palco">
+    <canvas aria-hidden="true"></canvas>
+    <div class="filme-sombra" aria-hidden="true"></div>
+    <div class="cena" data-lado="esquerda">
+      <img src="/midia/fotos/ferramentas.webp" alt="" width="1400" height="788" loading="lazy" />
+      <div class="cena-texto"><h2>Tesoura, navalha e&nbsp;máquina</h2><p>Veja o preço antes de sentar na cadeira.</p></div>
+    </div>
+    <div class="cena" data-lado="direita">
+      <img src="/midia/fotos/tesoura.webp" alt="" width="1400" height="788" loading="lazy" />
+      <div class="cena-texto"><h2>Corte</h2><p class="cena-preco">{p('corte')}</p></div>
+    </div>
+    <div class="cena" data-lado="esquerda">
+      <img src="/midia/fotos/maquina.webp" alt="" width="1400" height="788" loading="lazy" />
+      <div class="cena-texto"><h2>Barba</h2><p class="cena-preco">{p('barba')}</p></div>
+    </div>
+    <div class="cena" data-lado="esquerda">
+      <img src="/midia/fotos/final.webp" alt="" width="1400" height="788" loading="lazy" />
+      <div class="cena-texto"><h2>Os dois juntos</h2><p class="cena-preco">{reais(duo.preco)}</p><p>{reais(separado(duo.itens) - duo.preco)} a menos do que separado.</p>
+        <a class="botao" href={whats(msg)} target="_blank" rel="noopener">Agendar corte e barba</a></div>
+    </div>
+  </div>
+</section>

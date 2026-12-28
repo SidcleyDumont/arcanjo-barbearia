@@ -1,0 +1,26 @@
+---
+import { fotos, contato } from '../data/negocio';
+---
+<section class="secao" id="galeria">
+  <div class="contem">
+    <div class="cabeca" data-surgir>
+      <h2>Galeria</h2>
+      <p>Imagens ilustrativas, de banco de imagens. Acompanhe a casa no <a href={contato.instagram} target="_blank" rel="noopener">{contato.instagramTexto}</a>.</p>
+    </div>
+  </div>
+  <div class="mosaico">
+    {fotos.map((f, i) => (
+      <button type="button" class={`quadro quadro-${i + 1}`} data-foto={i} data-grande={`/midia/fotos/${f.arq}.webp`} aria-label={`Ampliar foto: ${f.alt}`} data-cortar>
+        <img src={`/midia/fotos/${f.arq}-p.webp`} srcset={`/midia/fotos/${f.arq}-p.webp 720w, /midia/fotos/${f.arq}.webp 1400w`} sizes="(max-width: 760px) 100vw, 50vw" alt={f.alt} width="1400" height="788" loading="lazy" />
+      </button>
+    ))}
+  </div>
+  <dialog class="ampliada" aria-label="Foto ampliada">
+    <img alt="" width="1400" height="788" />
+    <div class="ampliada-acoes">
+      <button type="button" class="botao botao-linha" data-anterior>Anterior</button>
+      <button type="button" class="botao botao-linha" data-proxima>Próxima</button>
+      <button type="button" class="botao" data-fechar>Fechar</button>
+    </div>
+  </dialog>
+</section>

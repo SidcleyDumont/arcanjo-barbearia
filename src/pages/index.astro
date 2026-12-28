@@ -1,0 +1,80 @@
+---
+import '../styles/site.css';
+import Topo from '../components/Topo.astro';
+import Abertura from '../components/Abertura.astro';
+import Filme from '../components/Filme.astro';
+import Essencia from '../components/Essencia.astro';
+import Servicos from '../components/Servicos.astro';
+import Combos from '../components/Combos.astro';
+import Galeria from '../components/Galeria.astro';
+import Horarios from '../components/Horarios.astro';
+import Localizacao from '../components/Localizacao.astro';
+import Contato from '../components/Contato.astro';
+import Rodape from '../components/Rodape.astro';
+import Pedido from '../components/Pedido.astro';
+import { contato, servicos, combos, masters } from '../data/negocio';
+const titulo = 'Arcanjo Barbearia em Mamanguape, PB | Corte, barba e combos';
+const descricao = 'Corte R$ 20, barba R$ 20 e combos a partir de R$ 25 no Centro de Mamanguape. Aberta de domingo a domingo. Agende pelo WhatsApp.';
+const url = Astro.site ? new URL('/', Astro.site).href : undefined;
+const og = Astro.site ? new URL('/og.jpg', Astro.site).href : '/og.jpg';
+const semana = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const faixa = (dias: string[], opens: string, closes: string) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dias, opens, closes });
+const dados = {
+  '@context': 'https://schema.org', '@type': 'HairSalon', name: contato.nome, url, telephone: `+${contato.whatsapp}`, email: contato.email,
+  address: { '@type': 'PostalAddress', streetAddress: contato.rua, addressLocality: contato.cidade, addressRegion: contato.uf, addressCountry: 'BR' },
+  sameAs: [contato.instagram],
+  openingHoursSpecification: [faixa(semana, '08:00', '12:00'), faixa(semana, '13:30', '18:00'), faixa(['Sunday'], '08:00', '12:00')],
+  makesOffer: [...servicos, ...combos, ...masters].map((s) => ({ '@type': 'Offer', price: s.preco.toFixed(2), priceCurrency: 'BRL', itemOffered: { '@type': 'Service', name: s.nome } })),
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#0b0a08" />
+    {url && <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:image" content={og} />
+    {url && <meta property="og:url" content={url} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/marca/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png" />
+    <link rel="preload" href="/fontes/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontes/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var g = null; try { g = localStorage.getItem('movimento'); } catch (e) {}
+        var d = document.documentElement; d.classList.add('js');
+        if (g ? g === 'sim' : !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('mov');
+        // Abertura da marca: uma vez por visita, só no topo da página. O prazo é a garantia se o restante do script falhar.
+        var v = null; try { v = sessionStorage.getItem('abertura'); } catch (e) {}
+        if (d.classList.contains('mov') && !v && !location.hash) { d.classList.add('intro'); setTimeout(function () { d.classList.remove('intro'); }, 5000); }
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(dados)} />
+  </head>
+  <body>
+    <a class="pular" href="#servicos">Ir para serviços e preços</a>
+    <Topo />
+    <main>
+      <Abertura />
+      <Filme />
+      <Essencia />
+      <Servicos />
+      <Combos />
+      <Galeria />
+      <Horarios />
+      <Localizacao />
+      <Contato />
+    </main>
+    <Rodape />
+    <Pedido />
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>

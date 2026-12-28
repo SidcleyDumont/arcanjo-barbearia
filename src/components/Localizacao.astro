@@ -1,0 +1,16 @@
+---
+import { contato, rota, mapa } from '../data/negocio';
+---
+<section class="secao" id="localizacao">
+  <div class="contem local-grade">
+    <div data-surgir>
+      <h2>No Centro de Mamanguape</h2>
+      <address>{contato.rua}<br />{contato.bairro}, {contato.cidade}, {contato.uf}</address>
+      <a class="botao" href={rota} target="_blank" rel="noopener">Como chegar</a>
+    </div>
+    <div class="mapa" data-mapa={mapa}>
+      <button type="button" class="botao botao-linha">Ver no mapa</button>
+      <noscript><a href={rota}>Abrir no Google Maps</a></noscript>
+    </div>
+  </div>
+</section>

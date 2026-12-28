@@ -1,0 +1,39 @@
+---
+import { combos, masters, reais, separado } from '../data/negocio';
+import Coroa from './Coroa.astro';
+---
+<section class="secao combos" id="combos">
+  <div class="contem combos-grade">
+    <div class="cabeca combos-cabeca" data-surgir>
+      <h2>Combos</h2>
+      <p>Dois serviços na mesma visita, por menos do que separado.</p>
+    </div>
+    <ul class="linhas">
+      {combos.map((c) => (
+        <li><button type="button" class="linha" data-combo={c.itens.join(',')} aria-pressed="false">
+          <span class="linha-nome">{c.nome}</span>
+          <span class="linha-menos">Economize {reais(separado(c.itens) - c.preco)}</span>
+          <span class="linha-preco">{reais(c.preco)}</span>
+          <span class="cartao-marca" aria-hidden="true"></span>
+        </button></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<section class="secao master" id="combos-master">
+  <div class="contem">
+    <div class="cabeca" data-surgir><Coroa /><h2>Combos Master</h2><p>A experiência completa, do corte ao acabamento.</p></div>
+    <div class="master-grade">
+      {masters.map((m, i) => (
+        <article class:list={['mestre', `mestre-${i + 1}`]} data-surgir>
+          {i === 0 && <img src="/midia/fotos/perfil.webp" alt="" width="1400" height="788" loading="lazy" />}
+          <h3>{m.nome.split(' + ').map((n) => <span>{n}</span>)}</h3>
+          <div class="mestre-pe">
+            <p><strong>{reais(m.preco)}</strong><span>Separado sairia por {reais(separado(m.itens))}</span></p>
+            <button type="button" class="botao" data-combo={m.itens.join(',')} aria-pressed="false" data-nome={m.nome} aria-label={`Escolher este combo: ${m.nome}`}>Escolher este combo</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

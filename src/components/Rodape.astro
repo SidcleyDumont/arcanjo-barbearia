@@ -1,0 +1,11 @@
+---
+import { contato } from '../data/negocio';
+import Logo from './Logo.astro';
+---
+<footer class="rodape">
+  <div class="contem">
+    <div class="rodape-marca"><Logo larguras="260px" /><img src="/marca/slogan.webp" width="800" height="127" alt="Compromisso, respeito e transparência com nossos clientes!" loading="lazy" /></div>
+    <p>{contato.nome}. {contato.rua}, {contato.bairro}, {contato.cidade}, {contato.uf}.</p>
+    <p>Vídeos e fotos ilustrativos, do banco Mixkit. Não são registros da barbearia.</p>
+  </div>
+</footer>

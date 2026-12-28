@@ -1,0 +1,37 @@
+---
+import marca from '../data/marca.json';
+import IconeWhats from './IconeWhats.astro';
+import { whats } from '../data/negocio';
+const lugar = (c: { l: number; t: number; w: number }) => `left:${c.l}%;top:${c.t}%;width:${c.w}%`;
+const partes = (['coroa', 'nome', 'oficio', 'slogan'] as const).map((n) => ({ n, ...marca[n] }));
+---
+<section class="abertura" id="inicio" aria-label="Arcanjo Barbearia">
+  <picture>
+    <source media="(max-width: 760px) and (orientation: portrait)" srcset="/midia/abertura-p.webp" width="540" height="960" />
+    <img class="abertura-midia" src="/midia/abertura-g.webp" width="1280" height="720" alt="" fetchpriority="high" />
+  </picture>
+  <video class="abertura-midia" data-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="abertura-sombra"></div>
+  <canvas class="poeira" data-poeira aria-hidden="true"></canvas>
+  <div class="abertura-corpo">
+    <div class="emblema">
+      <div class="emblema-caixa" style={`--proporcao:${marca.largura / marca.altura}`}>
+        <span class="so-leitor">Arcanjo Barbearia. Compromisso, respeito e transparência com nossos clientes!</span>
+        {partes.map((p) => <img class={`parte parte-${p.n}`} src={`/marca/${p.n}.webp`} width={p.px[0]} height={p.px[1]} style={lugar(p)} alt="" fetchpriority={p.n === 'slogan' ? 'low' : 'high'} />)}
+        <video class="luz" data-luz style={lugar(marca.luz)} src="/marca/luz-passagem.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
+    </div>
+    <div class="abertura-base">
+      <h1>Seu estilo. Sua&nbsp;identidade. Seu&nbsp;momento.</h1>
+      <div class="abertura-acao">
+        <p>Mais que um corte, uma experiência de cuidado, estilo e personalidade.</p>
+        <div class="acoes">
+          <a class="botao" data-agendar href={whats()} target="_blank" rel="noopener"><IconeWhats />Agendar pelo WhatsApp</a>
+          <a class="botao botao-linha" href="#servicos">Conhecer nossos serviços</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="pular-abertura" type="button" data-pular>Pular abertura</button>
+  <button class="movimento" type="button" data-movimento hidden>Pausar movimento</button>
+</section>

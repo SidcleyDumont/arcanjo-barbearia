@@ -1,0 +1,15 @@
+---
+import Logo from './Logo.astro';
+import marca from '../data/marca.json';
+const l = marca.luz;
+---
+<section class="secao essencia" id="essencia">
+  <div class="contem essencia-grade">
+    <figure class="essencia-foto" data-cortar><img src="/midia/fotos/cadeira.webp" srcset="/midia/fotos/cadeira-p.webp 720w, /midia/fotos/cadeira.webp 1400w" sizes="(max-width: 900px) 100vw, 55vw" width="1400" height="788" loading="lazy" alt="Cadeira de barbeiro de couro marrom com braços cromados" /></figure>
+    <div class="essencia-texto" data-surgir>
+      <div class="selo"><Logo larguras="(max-width: 760px) 70vw, 340px" /><video data-anel style={`left:${l.l}%;top:${l.t}%;width:${l.w}%`} src="/marca/luz-anel.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <h2>Na Arcanjo Barbearia, cada detalhe importa</h2>
+      <p>Nosso compromisso é oferecer cuidado, respeito e transparência, proporcionando uma experiência que valoriza seu estilo e sua personalidade.</p>
+    </div>
+  </div>
+</section>

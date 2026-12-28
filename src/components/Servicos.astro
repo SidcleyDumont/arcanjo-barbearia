@@ -1,0 +1,24 @@
+---
+import { servicos, reais } from '../data/negocio';
+const foto: Record<string, string> = { corte: 'final', barba: 'barba' };
+---
+<section class="secao" id="servicos">
+  <div class="contem">
+    <div class="cabeca" data-surgir>
+      <h2>Serviços e preços</h2>
+      <p>Toque no que você quer fazer. O valor aparece na hora e o pedido vai pronto para o WhatsApp.</p>
+      <p class="escolha-aviso" role="status" data-escolha></p>
+    </div>
+    <div class="cartoes" role="group" aria-label="Escolha os serviços">
+      {servicos.map((s) => (
+        <button type="button" class:list={['cartao', `cartao-${s.id}`]} data-servico={s.id} aria-pressed="false">
+          {foto[s.id] && <img src={`/midia/fotos/${foto[s.id]}-p.webp`} alt="" width="720" height="405" loading="lazy" />}
+          <span class="cartao-nome">{s.nome}</span>
+          <span class="cartao-preco">{reais(s.preco)}</span>
+          <span class="cartao-incluso">Incluído no combo</span>
+          <span class="cartao-marca" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

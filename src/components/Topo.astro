@@ -1,0 +1,18 @@
+---
+import Logo from './Logo.astro';
+import { whats } from '../data/negocio';
+---
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Arcanjo Barbearia, início"><img src="/marca/topo.webp" width="420" height="220" alt="" /></a>
+  <nav id="menu" class="menu" aria-label="Seções">
+    <Logo classe="menu-logo" larguras="220px" alt="" />
+    <a href="#servicos">Serviços</a>
+    <a href="#combos">Combos</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#horarios">Horários</a>
+    <a href="#localizacao">Onde fica</a>
+    <a class="botao menu-agendar" data-agendar href={whats()} target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  </nav>
+  <a class="botao topo-agendar" data-agendar href={whats()} target="_blank" rel="noopener">Agendar</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
