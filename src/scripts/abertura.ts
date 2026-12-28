@@ -1,7 +1,7 @@
 // Abertura da marca: poeira dourada, coroa, ARCANJO, BARBEARIA, slogan e passagem para a página.
 // Nada trava: rolar, tocar, clicar ou teclar encerra na hora.
 const DURACAO = 3700;
-export function iniciarAbertura() {
+export function iniciarAbertura(aoTerminar: () => void) {
   const raiz = document.documentElement;
   const luz = document.querySelector<HTMLVideoElement>('[data-luz]')!, tela = document.querySelector<HTMLCanvasElement>('[data-poeira]')!;
   let fim = 0, raf = 0;
@@ -10,6 +10,7 @@ export function iniciarAbertura() {
     clearTimeout(fim); eventos.forEach((e) => removeEventListener(e, encerrar));
     raiz.classList.remove('intro');
     try { sessionStorage.setItem('abertura', 'vista'); } catch {}
+    aoTerminar();
   }
   function poeira() {
     cancelAnimationFrame(raf);
@@ -30,7 +31,9 @@ export function iniciarAbertura() {
   }
   function tocar(pedida = false) {
     raiz.classList.add('intro');
-    poeira(); luz.currentTime = 0;
+    poeira();
+    if (!luz.src) luz.src = matchMedia('(max-width: 760px)').matches ? '/marca/luz-passagem-p.mp4' : '/marca/luz-passagem.mp4';
+    luz.currentTime = 0;
     setTimeout(() => { if (raiz.classList.contains('intro')) luz.play().catch(() => {}); }, 300);
     fim = window.setTimeout(encerrar, DURACAO);
     // o clique que pediu a abertura não pode encerrá-la

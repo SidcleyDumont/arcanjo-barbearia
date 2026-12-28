@@ -4,6 +4,8 @@ import IconeWhats from './IconeWhats.astro';
 import { whats } from '../data/negocio';
 const lugar = (c: { l: number; t: number; w: number }) => `left:${c.l}%;top:${c.t}%;width:${c.w}%`;
 const partes = (['coroa', 'nome', 'oficio', 'slogan'] as const).map((n) => ({ n, ...marca[n] }));
+// Larguras das versões menores, para celular
+const larguraP = { coroa: 440, nome: 720, oficio: 660, slogan: 660 };
 ---
 <section class="abertura" id="inicio" aria-label="Arcanjo Barbearia">
   <picture>
@@ -17,8 +19,8 @@ const partes = (['coroa', 'nome', 'oficio', 'slogan'] as const).map((n) => ({ n,
     <div class="emblema">
       <div class="emblema-caixa" style={`--proporcao:${marca.largura / marca.altura}`}>
         <span class="so-leitor">Arcanjo Barbearia. Compromisso, respeito e transparência com nossos clientes!</span>
-        {partes.map((p) => <img class={`parte parte-${p.n}`} src={`/marca/${p.n}.webp`} width={p.px[0]} height={p.px[1]} style={lugar(p)} alt="" fetchpriority={p.n === 'slogan' ? 'low' : 'high'} />)}
-        <video class="luz" data-luz style={lugar(marca.luz)} src="/marca/luz-passagem.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        {partes.map((p) => <img class={`parte parte-${p.n}`} src={`/marca/${p.n}.webp`} srcset={`/marca/${p.n}-p.webp ${larguraP[p.n]}w, /marca/${p.n}.webp ${p.px[0]}w`} sizes={`(max-width: 760px) ${Math.round(p.w * 0.88)}vw, ${Math.round(p.w * 6)}px`} width={p.px[0]} height={p.px[1]} style={lugar(p)} alt="" fetchpriority={p.n === 'slogan' ? 'low' : 'high'} />)}
+        <video class="luz" data-luz style={lugar(marca.luz)} muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       </div>
     </div>
     <div class="abertura-base">

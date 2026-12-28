@@ -12,10 +12,11 @@ const movendo = () => raiz.classList.contains('mov');
 const video = $<HTMLVideoElement>('[data-video]');
 const chave = $<HTMLButtonElement>('[data-movimento]');
 const filme = iniciarFilme($('#filme'));
-const abertura = iniciarAbertura();
+const abertura = iniciarAbertura(() => aplicar());
 let videoNaTela = true;
 function tocar() {
-  if (!movendo() || !videoNaTela || document.hidden) return video.pause();
+  // Durante a abertura a rede fica só para ela: o vídeo de fundo e o filme esperam
+  if (!movendo() || !videoNaTela || document.hidden || raiz.classList.contains('intro')) return video.pause();
   if (!video.src) video.src = matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? '/midia/abertura-p.mp4' : '/midia/abertura-g.mp4';
   video.play().catch(() => {}); // autoplay recusado: a imagem fixa continua no lugar
 }
@@ -55,7 +56,13 @@ const rolar = () => {
 };
 addEventListener('scroll', rolar, { passive: true });
 new IntersectionObserver(([e]) => { contatoNaTela = e.isIntersecting; rolar(); }, { threshold: 0.35 }).observe($('#contato'));
-new IntersectionObserver(([e]) => raiz.classList.toggle('em-combos', e.isIntersecting), { rootMargin: '-60% 0px 0px 0px' }).observe($('.linhas'));
+// No celular o botão verde sai da frente de textos, preços e horários ("Agendar" segue fixo no topo)
+const naFrente = new Map<Element, boolean>();
+const livrar = new IntersectionObserver((es) => {
+  es.forEach((e) => naFrente.set(e.target, e.isIntersecting));
+  raiz.classList.toggle('sem-flutuante', [...naFrente.values()].some(Boolean));
+}, { rootMargin: '-82% 0px 0px 0px' });
+$$('.cartoes, .linhas, .cabeca, .mestre, .cena-texto, .essencia-texto, .dia, .local-grade > :first-child, .rodape').forEach((e) => livrar.observe(e));
 const menu = (abrir: boolean) => { topo.classList.toggle('aberto', abrir); menuBotao.setAttribute('aria-expanded', String(abrir)); menuBotao.textContent = abrir ? 'Fechar' : 'Menu'; };
 menuBotao.addEventListener('click', () => menu(!topo.classList.contains('aberto')));
 $$('#menu a').forEach((a) => a.addEventListener('click', () => menu(false)));

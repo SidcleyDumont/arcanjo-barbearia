@@ -17,7 +17,7 @@ export function alternar(lista: Item[], novo: Item): { lista: Item[]; aviso: str
   if (!novo.combo && repetidos.length) return { lista, aviso: `${novo.nome} já está incluído no combo ${repetidos[0].nome}.` };
   return {
     lista: ordenar([...lista.filter((i) => !repetidos.includes(i)), novo]),
-    aviso: repetidos.length ? `O combo ${novo.nome} entrou no lugar de ${repetidos.map((i) => i.nome).join(' e ')}, para não cobrar em dobro.` : '',
+    aviso: repetidos.length ? `Combo no lugar de ${repetidos.map((i) => i.nome).join(' e ')}, para não cobrar em dobro.` : '',
   };
 }
 export const inclusoEm = (lista: Item[], servico: string) => lista.find((i) => i.combo && i.itens.includes(servico));

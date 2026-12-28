@@ -5,6 +5,8 @@ Site estático em Astro. Requer Node 20 ou mais novo.
 - `npm install`, depois `npm run dev` (http://localhost:4321).
 - `npm run build` gera `dist/`. `npm run preview` abre o resultado em http://localhost:4322 e, com ele aberto, `npm test` confere preços, horários, links, telas e filme no Chrome.
 
+- `node testes/celular.mjs` testa por toque em 360, 375, 390 e 430px. `MOTOR=webkit` usa o motor do Safari (`npx playwright-core install webkit`).
+
 ## Onde mexer
 - Preços, horários, contatos e fotos da galeria: `src/data/negocio.ts`. Ao mudar preço, atualize também a tabela de conferência em `testes/site.mjs`. Os textos da seção de horários ficam em `src/components/Horarios.astro`.
 - Cores e fontes: topo de `src/styles/site.css`.

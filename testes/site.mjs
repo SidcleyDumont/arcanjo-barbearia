@@ -90,7 +90,7 @@ async function relogio() {
 }
 async function filme() {
   const p = await abrir(); let quadros = 0; const contar = async () => (quadros = await p.evaluate(() => new Set(performance.getEntriesByType('resource').filter((r) => r.name.includes('/midia/filme/') && r.responseEnd).map((r) => r.name)).size)); await p.waitForTimeout(1500);
-  v(await p.$eval('[data-video]', (x) => !x.paused && x.currentTime > 0), 'vídeo toca');
+  v(await tocando(p), 'vídeo toca');
   const [t, h] = await p.evaluate(() => { const e = document.querySelector('#filme'); return [e.offsetTop, e.offsetHeight - innerHeight]; });
   const ir = async (f) => { await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), t + h * f); await p.waitForTimeout(1100); return p.evaluate(() => { const c = document.querySelector('#filme canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; const s = []; for (let i = 0; i < d.length; i += 4001) s.push(d[i]); return s; }); };
   await ir(0); for (let i = 0; i < 100 && await contar() < 144; i++) await p.waitForTimeout(150); v(quadros === 144, `quadros do filme: ${quadros}`); await p.waitForTimeout(500);
@@ -123,16 +123,17 @@ async function aberturaDaMarca() {
     const n = `abertura ${width}`, p = await abrir({ intro: true, viewport: { width, height } });
     v(await tem(p) && await op(p, '.abertura-base') === 0, `${n} começa`);
     await p.waitForFunction(() => !document.documentElement.classList.contains('intro'), null, { timeout: 6000 }); await p.waitForTimeout(1500);
-    v(await op(p, '.abertura-base') === 1 && await op(p, '.topo') === 1 && await op(p, '.parte-slogan') === 0, `${n} termina na página`);
+    v(await op(p, '.abertura-base') === 1 && await op(p, '.topo') === 1 && await op(p, '.parte-slogan') === 0, `${n} termina na página`); v(await tocando(p), `${n} vídeo de fundo toca depois dela`);
     await p.reload(); await p.waitForTimeout(300); v(!await tem(p), `${n} não repete na mesma visita`); v(!p.erros.length, `${n} console: ${p.erros.join(' | ')}`);
     const r = await abrir({ intro: true, viewport: { width, height } }); await r.mouse.wheel(0, 300); await r.waitForTimeout(250); v(!await tem(r), `${n} rolar pula`);
     const k = await abrir({ intro: true, viewport: { width, height } }); await k.click('[data-pular]'); await k.waitForTimeout(100); v(!await tem(k), `${n} botão pula`);
   }));
 }
+const tocando = (p) => p.waitForFunction(() => { const x = document.querySelector('[data-video]'); return !x.paused && x.currentTime > 0; }, null, { timeout: 9000 }).then(() => true, () => false);
 async function reservas() {
   const r = await abrir({ reducedMotion: 'reduce' }); await r.waitForTimeout(600);
   v(await r.textContent('[data-movimento]') === 'Ativar movimento' && await r.$eval('[data-video]', (x) => !x.src), 'movimento reduzido não baixa vídeo'); v(await r.isVisible('.cena h2'), 'cenas paradas visíveis');
-  await r.click('[data-movimento]'); await r.waitForTimeout(1200); v(await r.$eval('[data-video]', (x) => !x.paused), 'pessoa pode ligar o movimento');
+  await r.click('[data-movimento]'); v(await tocando(r), 'pessoa pode ligar o movimento');
   const s = await abrir({ javaScriptEnabled: false }); v(await s.isVisible('.cartao-preco') && await s.isVisible('.dia dd') && await s.isVisible('.cena h2'), 'sem JavaScript o conteúdo aparece');
 }
 await Promise.all([conteudo(), pedido(), relogio(), filme(), larguras(), reservas(), aberturaDaMarca()].map((x) => x.catch((e) => falhas.push('QUEBROU ' + e.message.slice(0, 400)))));

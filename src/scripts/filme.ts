@@ -64,7 +64,7 @@ export function iniciarFilme(secao: HTMLElement) {
   }
   function atualizar() {
     if (!ligado()) { textos.forEach((t) => t.removeAttribute('style')); return; }
-    medir(); if (perto) { carregar(); if (!raf) raf = requestAnimationFrame(passo); }
+    medir(); if (perto && !document.documentElement.classList.contains('intro')) { carregar(); if (!raf) raf = requestAnimationFrame(passo); }
   }
   new IntersectionObserver(([e]) => { perto = e.isIntersecting; atualizar(); }, { rootMargin: '80% 0px' }).observe(secao);
   addEventListener('resize', () => ligado() && medir());
