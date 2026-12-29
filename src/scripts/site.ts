@@ -2,6 +2,7 @@ import { reais, turnos, whats, mensagemPedido } from '../data/negocio';
 import { alternar, inclusoEm, item, sugestao, total, type Item } from '../data/selecao';
 import { iniciarFilme } from './filme';
 import { iniciarAbertura } from './abertura';
+import { iniciarModelos } from './modelos';
 
 const raiz = document.documentElement;
 const $ = <T extends Element = HTMLElement>(s: string, e: ParentNode = document) => e.querySelector<T>(s)!;
@@ -12,6 +13,7 @@ const movendo = () => raiz.classList.contains('mov');
 const video = $<HTMLVideoElement>('[data-video]');
 const chave = $<HTMLButtonElement>('[data-movimento]');
 const filme = iniciarFilme($('#filme'));
+const modelos = iniciarModelos($('[data-modelos]'), () => movendo() && !raiz.classList.contains('intro'));
 const abertura = iniciarAbertura(() => aplicar());
 let videoNaTela = true;
 function tocar() {
@@ -23,7 +25,7 @@ function tocar() {
 video.addEventListener('playing', () => video.classList.add('tocando'));
 function aplicar() {
   chave.textContent = movendo() ? 'Pausar movimento' : 'Ativar movimento';
-  tocar(); filme.atualizar();
+  tocar(); filme.atualizar(); modelos.atualizar();
 }
 chave.hidden = false;
 chave.addEventListener('click', () => {
@@ -33,7 +35,7 @@ chave.addEventListener('click', () => {
   aplicar();
 });
 new IntersectionObserver(([e]) => { videoNaTela = e.isIntersecting; tocar(); }).observe($('#inicio'));
-document.addEventListener('visibilitychange', tocar);
+document.addEventListener('visibilitychange', () => { tocar(); modelos.atualizar(); });
 if (raiz.classList.contains('intro')) abertura.tocar();
 if (document.readyState === 'complete') aplicar(); else addEventListener('load', aplicar, { once: true });
 
@@ -62,7 +64,7 @@ const livrar = new IntersectionObserver((es) => {
   es.forEach((e) => naFrente.set(e.target, e.isIntersecting));
   raiz.classList.toggle('sem-flutuante', [...naFrente.values()].some(Boolean));
 }, { rootMargin: '-82% 0px 0px 0px' });
-$$('.cartoes, .linhas, .cabeca, .mestre, .cena-texto, .essencia-texto, .dia, .local-grade > :first-child, .rodape').forEach((e) => livrar.observe(e));
+$$('.cartoes, .linhas, .cabeca, .mestre, .cena-texto, .essencia-texto, .modelos, .dia, .local-grade > :first-child, .rodape').forEach((e) => livrar.observe(e));
 const menu = (abrir: boolean) => { topo.classList.toggle('aberto', abrir); menuBotao.setAttribute('aria-expanded', String(abrir)); menuBotao.textContent = abrir ? 'Fechar' : 'Menu'; };
 menuBotao.addEventListener('click', () => menu(!topo.classList.contains('aberto')));
 $$('#menu a').forEach((a) => a.addEventListener('click', () => menu(false)));

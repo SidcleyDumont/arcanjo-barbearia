@@ -125,7 +125,7 @@ async function aberturaDaMarca() {
     await p.waitForFunction(() => !document.documentElement.classList.contains('intro'), null, { timeout: 6000 }); await p.waitForTimeout(1500);
     v(await op(p, '.abertura-base') === 1 && await op(p, '.topo') === 1 && await op(p, '.parte-slogan') === 0, `${n} termina na página`); v(await tocando(p), `${n} vídeo de fundo toca depois dela`);
     await p.reload(); await p.waitForTimeout(300); v(!await tem(p), `${n} não repete na mesma visita`); v(!p.erros.length, `${n} console: ${p.erros.join(' | ')}`);
-    const r = await abrir({ intro: true, viewport: { width, height } }); await r.mouse.wheel(0, 300); await r.waitForTimeout(250); v(!await tem(r), `${n} rolar pula`);
+    const r = await abrir({ intro: true, viewport: { width, height } }); await r.mouse.wheel(0, 300); v(await r.waitForFunction(() => !document.documentElement.classList.contains('intro'), null, { timeout: 1000 }).then(() => true, () => false), `${n} rolar pula`); // bem antes dos 3,7 s da abertura
     const k = await abrir({ intro: true, viewport: { width, height } }); await k.click('[data-pular]'); await k.waitForTimeout(100); v(!await tem(k), `${n} botão pula`);
   }));
 }
